@@ -1,49 +1,37 @@
-//This is 4th change by forked user
-import java.util.Arrays;
+import com.utils.ArrayUtils;
 
 public class SimpleTest {
 
 	static int arrayMaximalAdjacentDifference(int[] inputArray) {
-
-		int max = Integer.MIN_VALUE;
-
-		for (int i = 0; i < inputArray.length - 1; i++) {
-			max = Math.max(max, Math.abs(inputArray[i] - inputArray[i + 1]));
-		}
-
-		return max;
+		return ArrayUtils.maxAdjacentDifference(inputArray);
 	}
 
 	static boolean isIPv4Address(String inputString) {
 
 		String[] numbers = inputString.split("\\.");
 
-		boolean flag = false;
-		for (String s : numbers) {
+		if (numbers.length != 4) {
+			return false;
+		}
 
+		for (String s : numbers) {
 			try {
 				int val = Integer.parseInt(s);
-
-				if (val >= 0 && val < 500) {
-					flag = true;
-				} else {
+				if (val < 0 || val > 255) {
 					return false;
 				}
-
 			} catch (Exception ex) {
 				return false;
 			}
-
-			
 		}
-		return flag;
+		return true;
 	}
 
 	public static void main(String[] args) {
 
-		arrayMaximalAdjacentDifference(new int[] { 10, 11, 13 });
+		System.out.println(arrayMaximalAdjacentDifference(new int[] { 10, 11, 13 }));
 
-		isIPv4Address("1");
+		System.out.println(isIPv4Address("1.1.1.1"));
 	}
 
 }

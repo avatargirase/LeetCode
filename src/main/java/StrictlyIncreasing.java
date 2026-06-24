@@ -1,7 +1,7 @@
+import com.utils.StringUtils;
 
 public class StrictlyIncreasing {
-	
-	
+
     public static int arrayChange(int[] inputArray) {
 
         int moveCounter = 0;
@@ -13,18 +13,13 @@ public class StrictlyIncreasing {
                 inputArray[i + 1] = inputArray[i + 1] + moves;
             }
         }
-        
-        System.out.println(new StringBuffer("Avatar").toString().equals("Avatar"));
-        return moveCounter;
 
+        System.out.println(StringUtils.reverse("Avatar").equals("ratavA"));
+        return moveCounter;
     }
-    
-    
+
     public static void main(String[] args) {
-		
-    	arrayChange(new int[] {1,1,1});
-    	
-	}
-    
+        System.out.println(arrayChange(new int[] {1, 1, 1}));
+    }
 
 }
