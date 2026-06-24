@@ -10,8 +10,14 @@ import java.util.HashSet;
 public class LongestSubstring {
 		
 	public static String getLongestSubString(String string) {
-		
-		String result = null;
+		if (string == null) {
+			throw new IllegalArgumentException("input string must not be null");
+		}
+		if (string.isEmpty()) {
+			return "";
+		}
+
+		String result = "";
 		int start_pointer=0;
 		int end_pointer =0;
 		int maxCounter = 0;

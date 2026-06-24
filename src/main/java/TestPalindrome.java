@@ -9,6 +9,12 @@ public class TestPalindrome {
 
 
 	static boolean palindromeRearranging(String inputString) {
+		if (inputString == null) {
+			throw new IllegalArgumentException("inputString must not be null");
+		}
+		if (inputString.isEmpty()) {
+			return true;
+		}
 
 		List<String> result = printAllKLengthRec(inputString.toCharArray(), "", inputString.length(),
 				inputString.length());
@@ -25,6 +31,9 @@ public class TestPalindrome {
 	}
 
 	static boolean isPalindrome(String word) {
+		if (word == null) {
+			throw new IllegalArgumentException("word must not be null");
+		}
 		return new StringBuffer(word).reverse().toString().equals(word);
 
 	}
