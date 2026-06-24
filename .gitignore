@@ -4,3 +4,14 @@ target/
 .settings/
 .idea/
 LeetCode.iml
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+application-secret*.properties
+application-secret*.yml
