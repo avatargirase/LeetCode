@@ -3,6 +3,12 @@ public class StrictlyIncreasing {
 	
 	
     public static int arrayChange(int[] inputArray) {
+        if (inputArray == null) {
+            throw new IllegalArgumentException("inputArray must not be null");
+        }
+        if (inputArray.length < 2) {
+            throw new IllegalArgumentException("inputArray must contain at least 2 elements");
+        }
 
         int moveCounter = 0;
         int moves;
