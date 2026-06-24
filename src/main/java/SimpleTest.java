@@ -1,5 +1,4 @@
 //This is 4th change by forked user
-import java.util.Arrays;
 
 public class SimpleTest {
 
@@ -16,27 +15,33 @@ public class SimpleTest {
 
 	static boolean isIPv4Address(String inputString) {
 
+		if (inputString == null || inputString.isEmpty()) {
+			return false;
+		}
+
 		String[] numbers = inputString.split("\\.");
 
-		boolean flag = false;
+		if (numbers.length != 4) {
+			return false;
+		}
+
 		for (String s : numbers) {
+			if (s.isEmpty()) {
+				return false;
+			}
 
 			try {
 				int val = Integer.parseInt(s);
 
-				if (val >= 0 && val < 500) {
-					flag = true;
-				} else {
+				if (val < 0 || val > 255) {
 					return false;
 				}
 
-			} catch (Exception ex) {
+			} catch (NumberFormatException ex) {
 				return false;
 			}
-
-			
 		}
-		return flag;
+		return true;
 	}
 
 	public static void main(String[] args) {
