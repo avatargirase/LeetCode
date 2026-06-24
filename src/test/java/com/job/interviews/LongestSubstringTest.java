@@ -48,4 +48,9 @@ class LongestSubstringTest {
     void getLongestSubString_twoCharsAlternating_returnsFirstPair() {
         assertEquals("ab", LongestSubstring.getLongestSubString("ababab"));
     }
+
+    @Test
+    void getLongestSubString_dvdf_returnsVdf() {
+        assertEquals("vdf", LongestSubstring.getLongestSubString("dvdf"));
+    }
 }
